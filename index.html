@@ -10,6 +10,7 @@
   />
   <meta name="author" content="Crab Inc" />
   <meta name="theme-color" content="#2563EB" />
+  <meta name="apple-itunes-app" content="app-id=6852353357" />
   <meta property="og:title" content="Kubic — Spatial Block Logic &amp; Daily Brain IQ" />
   <meta
     property="og:description"
@@ -312,6 +313,12 @@
 
     .btn-secondary:hover {
       background: var(--bg-subtle);
+    }
+
+    .btn-row-split {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .hero-stats {
@@ -881,6 +888,10 @@
       .legal-doc {
         padding: 24px 20px;
       }
+
+      .btn-row-split {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -931,8 +942,14 @@
           </p>
 
           <div class="cta-row">
-            <!-- Update the App Store href with your live Apple App Store URL when published -->
-            <a href="#support" class="btn btn-primary">Download on App Store</a>
+            <a
+              href="https://apps.apple.com/app/id6852353357"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Download on App Store
+            </a>
             <a
               href="https://play.google.com/store/apps/details?id=com.inccrab.inccrab.kubic"
               target="_blank"
@@ -1361,7 +1378,24 @@
                 <li>Supported by banner ads and round-break interstitial ads</li>
               </ul>
             </div>
-            <a href="#support" class="btn btn-secondary">Download Free</a>
+            <div class="btn-row-split">
+              <a
+                href="https://apps.apple.com/app/id6852353357"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                App Store
+              </a>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.inccrab.inccrab.kubic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                Google Play
+              </a>
+            </div>
           </div>
 
           <div class="pricing-card featured">
@@ -1401,7 +1435,8 @@
         <article class="legal-doc">
           <div class="legal-meta">
             <span><strong>App:</strong> Kubic — Spatial Block Logic &amp; Daily Brain IQ</span>
-            <span><strong>Package ID:</strong> <code>com.inccrab.inccrab.kubic</code></span>
+            <span><strong>Android ID:</strong> <code>com.inccrab.inccrab.kubic</code></span>
+            <span><strong>Apple App ID:</strong> <code>6852353357</code></span>
             <span><strong>Developer:</strong> Crab Inc</span>
             <span><strong>Effective Date:</strong> December 25, 2026</span>
             <span><strong>Contact:</strong> <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a></span>
@@ -1568,6 +1603,7 @@
         <article class="legal-doc">
           <div class="legal-meta">
             <span><strong>App:</strong> Kubic (<code>com.inccrab.inccrab.kubic</code>)</span>
+            <span><strong>Apple App ID:</strong> <code>6852353357</code></span>
             <span><strong>Company:</strong> Crab Inc</span>
             <span><strong>Effective Date:</strong> December 25, 2026</span>
             <span><strong>Support:</strong> <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a></span>
@@ -1732,8 +1768,9 @@
         Effective December 25, 2026 &bull; &copy; <span id="year">2026</span> Crab Inc. All rights reserved.
       </div>
       <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6852353357" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.inccrab.inccrab.kubic" target="_blank" rel="noopener noreferrer">Google Play</a>
         <a href="#modes">4 Modes</a>
-        <a href="#features">Features</a>
         <a href="#pro">Lifetime Pro</a>
         <a href="#privacy">Privacy Policy</a>
         <a href="#terms">Terms &amp; Conditions</a>
