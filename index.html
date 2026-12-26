@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubic — Spatial Block Logic &amp; Daily Brain IQ | Crab Inc</title>
+  <meta
+    name="description"
+    content="Kubic is a flat, Swiss-minimal, offline-capable spatial block-logic puzzle game for iOS and Android featuring 4 distinct game modes, interactive 4x4 playable tutorials, 24 languages with RTL Arabic, and Kubic Pro Lifetime."
+  />
+  <meta name="author" content="Crab Inc" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta property="og:title" content="Kubic — Spatial Block Logic &amp; Daily Brain IQ" />
+  <meta
+    property="og:description"
+    content="Classic Zen 8×8, Daily Brain Puzzle, Time Blitz 90s, and Bomb Defuse. Play offline across 24 languages with crisp Swiss-minimal design."
+  />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      /* Swiss-Minimal Azure & Cobalt Brand Tokens */
+      --azure: #0EA5E9;
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --cobalt-soft: rgba(37, 99, 235, 0.10);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.12);
+
+      /* Light Theme (Default Swiss-Minimal) */
+      --bg: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #E2E8F0;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --nav-bg: rgba(248, 250, 252, 0.90);
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max-width: 1140px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --bg-surface: #111827;
+      --bg-subtle: #182235;
+      --bg-hover: #1E2B42;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --nav-bg: rgba(11, 17, 32, 0.88);
+      --grid-line: rgba(148, 163, 184, 0.06);
+      --cobalt-soft: rgba(56, 189, 248, 0.14);
+      --shadow-sm: 0 2px 10px rgba(2, 6, 23, 0.35);
+      --shadow-md: 0 18px 42px rgba(2, 6, 23, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    [data-theme="dark"] a {
+      color: #38BDF8;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    /* Flat Swiss Azure-to-Cobalt 2x2 Kubic Icon Mark */
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--azure), var(--cobalt));
+      display: grid;
+      grid-template-columns: repeat(2, 9px);
+      grid-template-rows: repeat(2, 9px);
+      gap: 3px;
+      place-content: center;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-icon span {
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .brand-icon span:nth-child(4) {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.91rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn,
+    .menu-btn {
+      background: var(--bg-surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .theme-btn:hover,
+    .menu-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 68px;
+      border-bottom: 1px solid var(--border);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--cobalt-soft);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      color: var(--cobalt);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    [data-theme="dark"] .badge {
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.30);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.3vw, 3.35rem);
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .accent-text {
+      color: var(--cobalt);
+    }
+
+    [data-theme="dark"] .accent-text {
+      color: #38BDF8;
+    }
+
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+      max-width: 590px;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--azure), var(--cobalt));
+      color: #FFFFFF !important;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.26);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text) !important;
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-item span {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Swiss Grid Board Preview */
+    .board-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .board-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .board-top .mode-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    [data-theme="dark"] .board-top .mode-chip {
+      color: #38BDF8;
+    }
+
+    .combo-chip {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .mini-board {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .cell.c-blue { background: var(--cobalt); border-color: var(--cobalt); }
+    .cell.c-sky { background: var(--azure); border-color: var(--azure); }
+    .cell.c-mint { background: var(--emerald); border-color: var(--emerald); }
+    .cell.c-amber { background: var(--amber); border-color: var(--amber); }
+    .cell.c-rose { background: var(--rose); border-color: var(--rose); }
+    .cell.c-glow {
+      background: var(--cobalt);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 2px var(--azure);
+    }
+
+    .board-boosters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .booster-pill {
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .board-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 740px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 800;
+      color: var(--cobalt);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    [data-theme="dark"] .eyebrow {
+      color: #38BDF8;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.99rem;
+    }
+
+    /* Grids & Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mode-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-list {
+      list-style: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .meta-list strong {
+      color: var(--text);
+    }
+
+    /* Palette Swatches */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .palette-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .palette-card span {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    /* Language Grid */
+    .lang-groups {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .lang-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .lang-box h4 {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .lang-pill.rtl {
+      background: var(--cobalt-soft);
+      border-color: rgba(37, 99, 235, 0.25);
+      color: var(--cobalt);
+    }
+
+    [data-theme="dark"] .lang-pill.rtl {
+      color: #38BDF8;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .pricing-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--cobalt);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pro-tag {
+      display: inline-block;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    [data-theme="dark"] .pro-tag {
+      color: #38BDF8;
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+
+    .price-line strong {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .price-line span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin: 16px 0 24px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Legal Docs */
+    .legal-doc {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      padding: 14px 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 24px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .legal-meta strong {
+      color: var(--text);
+    }
+
+    .legal-callout {
+      padding: 16px 18px;
+      border-left: 4px solid var(--cobalt);
+      background: var(--cobalt-soft);
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0 22px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .legal-doc h3 {
+      font-size: 1.12rem;
+      margin: 26px 0 10px;
+      color: var(--text);
+    }
+
+    .legal-doc h3:first-of-type {
+      margin-top: 8px;
+    }
+
+    .legal-doc p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .legal-doc ul {
+      margin: 8px 0 16px 20px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .legal-doc li {
+      margin-bottom: 7px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Support */
+    .support-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Footer */
+    footer {
+      padding: 38px 0 52px;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-3,
+      .grid-4,
+      .grid-2,
+      .palette-grid,
+      .lang-groups,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+        gap: 14px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .legal-doc {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>Kubic</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#modes">4 Modes</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#themes">Themes &amp; 24 Languages</a></li>
+        <li><a href="#pro">Lifetime Pro</a></li>
+        <li><a href="#privacy">Privacy Policy</a></li>
+        <li><a href="#terms">Terms</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Light or Dark Theme">
+          Dark Mode
+        </button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Toggle Navigation Menu">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">iOS &amp; Android • Offline-Capable Swiss-Minimal Puzzle</span>
+          <h1>Spatial Block Logic &amp; <span class="accent-text">Daily Brain IQ</span></h1>
+          <p class="lead">
+            <strong>Kubic</strong> is a flat, Swiss-minimal spatial block-logic puzzle game by
+            <strong>Crab Inc</strong>. Master <strong>4 distinct puzzle modes</strong>, sharpen your skills
+            with interactive 4×4 playable tutorials, and play completely offline in
+            <strong>24 global languages</strong> (including RTL Arabic).
+          </p>
+
+          <div class="cta-row">
+            <!-- Update the App Store href with your live Apple App Store URL when published -->
+            <a href="#support" class="btn btn-primary">Download on App Store</a>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.inccrab.inccrab.kubic"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              Get it on Google Play
+            </a>
+            <a href="#modes" class="btn btn-secondary">Explore 4 Modes</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>4 Modes</strong>
+              <span>Zen, Daily, Blitz &amp; Bomb</span>
+            </div>
+            <div class="stat-item">
+              <strong>24 Languages</strong>
+              <span>Global + RTL Arabic</span>
+            </div>
+            <div class="stat-item">
+              <strong>6 Palettes</strong>
+              <span>Light, Dark &amp; Auto</span>
+            </div>
+            <div class="stat-item">
+              <strong>1-Time Pro</strong>
+              <span>No Subscriptions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geometric Kubic Board Preview -->
+        <aside class="board-card" aria-label="Kubic Puzzle Board Preview">
+          <div class="board-top">
+            <span class="mode-chip">Daily Brain Puzzle</span>
+            <span class="combo-chip">Combo x5 • Surge</span>
+          </div>
+
+          <div class="mini-board" aria-hidden="true">
+            <div class="cell"></div>
+            <div class="cell c-sky"></div>
+            <div class="cell c-sky"></div>
+            <div class="cell"></div>
+            <div class="cell c-mint">◆</div>
+            <div class="cell"></div>
+
+            <div class="cell c-blue"></div>
+            <div class="cell c-blue"></div>
+            <div class="cell"></div>
+            <div class="cell c-amber"></div>
+            <div class="cell c-amber"></div>
+            <div class="cell"></div>
+
+            <div class="cell c-glow"></div>
+            <div class="cell c-glow"></div>
+            <div class="cell c-glow">◆</div>
+            <div class="cell c-glow"></div>
+            <div class="cell c-glow"></div>
+            <div class="cell c-glow"></div>
+
+            <div class="cell"></div>
+            <div class="cell c-mint"></div>
+            <div class="cell"></div>
+            <div class="cell c-rose">3</div>
+            <div class="cell"></div>
+            <div class="cell c-sky"></div>
+
+            <div class="cell c-amber"></div>
+            <div class="cell c-mint"></div>
+            <div class="cell c-blue"></div>
+            <div class="cell"></div>
+            <div class="cell c-sky"></div>
+            <div class="cell c-sky"></div>
+
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell c-blue"></div>
+            <div class="cell c-blue"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+          </div>
+
+          <div class="board-boosters">
+            <div class="booster-pill">↻ Rotate 90°</div>
+            <div class="booster-pill">⇄ Swap Tray</div>
+            <div class="booster-pill">✦ Blast 3×3</div>
+          </div>
+
+          <div class="board-footer">
+            <span>Prospective Line-Clear Glow Active</span>
+            <strong style="color: var(--emerald);">Perfect Clear +500</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4 Distinct Game Modes -->
+    <section id="modes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Core Puzzle Engine</span>
+          <h2>4 Distinct Spatial Logic Modes</h2>
+          <p>
+            Whether you want calm clock-free flow, a calendar-seeded daily board, high-speed time surges, or
+            tactical turn-based bomb defusal, Kubic adapts to how you think.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-top">
+              <h3>1. Classic Zen (Endless 8×8)</h3>
+              <span class="mode-badge" style="background: var(--cobalt-soft); color: var(--cobalt);">Endless</span>
+            </div>
+            <p>
+              Clock-free endless spatial block placement powered by adaptive fair-bag piece dealing that
+              prevents frustrating RNG brick walls. Automatic offline board and tray persistence ensures your
+              runs are never lost.
+            </p>
+            <ul class="meta-list">
+              <li><strong>Pacing:</strong> Relaxed, zero timer pressure</li>
+              <li><strong>Persistence:</strong> Auto-saved board &amp; 3-piece tray offline</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>2. Daily Brain Puzzle</h3>
+              <span class="mode-badge" style="background: var(--emerald-soft); color: var(--emerald);">Calendar Seeded</span>
+            </div>
+            <p>
+              Deterministic calendar-seeded (<code>YYYYMMDD</code>) symmetrical sculpted boards embedded with
+              <strong>Diamond Gems</strong>. Reach the <strong>1,200-point</strong> target score to claim the
+              <strong>Daily Crown</strong> trophy.
+            </p>
+            <ul class="meta-list">
+              <li><strong>Daily Objective:</strong> Sculpted board + Diamond Gems</li>
+              <li><strong>Crown Reward:</strong> +100 Coins &amp; +120 XP</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>3. Time Blitz 90s</h3>
+              <span class="mode-badge" style="background: var(--amber-soft); color: var(--amber);">2× Score Surge</span>
+            </div>
+            <p>
+              High-adrenaline 90-second sprint with a <strong>2× score multiplier</strong>. Every cleared row
+              or column adds <strong>+4 seconds</strong> back to the clock (up to 120s max). Automatically
+              pauses whenever you open the Pause menu, Info Guide, or Tutorial.
+            </p>
+            <ul class="meta-list">
+              <li><strong>Timer Mechanic:</strong> +4s per cleared line (cap 120s)</li>
+              <li><strong>Fair Play:</strong> Instant auto-pause on overlays</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>4. Bomb Defuse (Tactical Survival)</h3>
+              <span class="mode-badge" style="background: var(--rose-soft); color: var(--rose);">Turn-Based</span>
+            </div>
+            <p>
+              Pure tactical survival with no real-time clock. Ticking <strong>Bomb tiles</strong> count down
+              by 1 after every block placement—clear their row or column before they hit 0 to defuse them for
+              <strong>+150 Bonus Points</strong>.
+            </p>
+            <ul class="meta-list">
+              <li><strong>Pacing:</strong> Turn-based countdown per placement</li>
+              <li><strong>Defuse Bonus:</strong> +150 pts per defused bomb</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Gameplay & UX Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Precision Ergonomics &amp; Depth</span>
+          <h2>Crafted for Tactile Flow &amp; Clarity</h2>
+          <p>
+            Every interaction in Kubic—from finger-offset dragging and prospective line glows to interactive
+            playable tutorials—is tuned for zero friction on iOS and Android.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" style="background: var(--cobalt-soft); color: var(--cobalt);">✋</div>
+            <h3>Thumb-Clear Drag &amp; Tap-to-Place</h3>
+            <p>
+              A <strong>74px lifted drag offset</strong> keeps target cells fully visible above your thumb,
+              paired with accessible <strong>Tap-to-Select &amp; Tap-to-Place</strong> controls and an active
+              helper banner.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" style="background: var(--emerald-soft); color: var(--emerald);">▢</div>
+            <h3>Prospective Line-Clear Preview</h3>
+            <p>
+              See a crisp real-time white border glow across every row and column that will clear
+              <em>before</em> you lift your finger, eliminating accidental misplacements.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" style="background: var(--amber-soft); color: var(--amber);">⚡</div>
+            <h3>Combo Heartbeat &amp; Perfect Clears</h3>
+            <p>
+              Maintain a 3-move streak window to escalate multipliers (<strong>x2, x3, x5, x10+</strong>) and
+              clear the entire grid for a <strong>Perfect Board Clear (+500 pts + 25 Coins)</strong>.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" style="background: var(--rose-soft); color: var(--rose);">✦</div>
+            <h3>3 Tactical Power-Up Boosters</h3>
+            <p>
+              Turn tight boards around with <strong>Rotate</strong> (90° clockwise tray rotation),
+              <strong>Swap</strong> (fresh 3-piece tray), and <strong>Blast 3×3</strong> (vaporize a 3×3 area,
+              collect Gems, and defuse Bombs).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" style="background: var(--cobalt-soft); color: var(--cobalt);">ⓘ</div>
+            <h3>Playable 4×4 Tutorials &amp; (i) Guides</h3>
+            <p>
+              First-time visits launch a <strong>4-step interactive tutorial</strong> with a playable 4×4
+              mini-grid to practice lines, Gems, +4s Blitz surges, and Bombs. Tap <strong>(i)</strong> on
+              any screen to review rules anytime.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" style="background: var(--emerald-soft); color: var(--emerald);">◈</div>
+            <h3>Canvas Particles, Haptics &amp; Clean Nav</h3>
+            <p>
+              Custom Canvas particle bursts, multi-line board micro-shake, <strong>4-tier tactile haptics</strong>
+              (tick, light, medium, heavy), an in-game Pause Menu, and uncongested <strong>4-Tab Navigation</strong>
+              (Play, Trophies, Store, Settings).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progression, Themes & 24 Languages -->
+    <section id="themes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Progression, Aesthetics &amp; Localization</span>
+          <h2>Ranks, 6 Swiss Palettes &amp; 24 Global Languages</h2>
+          <p>
+            Climb 15 player ranks from <strong>Novice Solver</strong> to <strong>Kubic Legend</strong>, claim
+            18 achievements (with <em>Claim All</em>), open the <strong>7-Day Daily Login Chest</strong> (+40
+            to +250 Coins, with optional 2× Rewarded Video boost), and track lifetime records across all 4 modes.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>15 Ranks &amp; 18 Achievements</h3>
+            <p>
+              Earn XP and level-up coin bonuses across games played, lines cleared, max combos, score records,
+              perfect clears, daily gems, crowns, streaks, and bombs defused.
+            </p>
+          </div>
+          <div class="card">
+            <h3>7-Day Login Chest &amp; Streaks</h3>
+            <p>
+              Build a consecutive-day fire streak persisted locally and unlock escalating daily coin rewards
+              from +40 up to +250 Coins every week.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Cross-Platform Share &amp; Smart Rate</h3>
+            <p>
+              Share your score or invite friends with both Android &amp; iOS links via the native share sheet,
+              plus a respectful, anti-spam rate prompt triggered only after highlight moments.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 Color Palettes -->
+        <h3 style="margin-top: 34px; font-size: 1.12rem;">Light / Dark / Auto Mode &amp; 6 Flat Color Palettes</h3>
+        <p style="color: var(--text-secondary); font-size: 0.93rem; margin-top: 4px;">
+          Switch Light/Dark instantly from the Home bar and unlock 6 curated flat palettes using earned Coins
+          or optional Rewarded Video.
+        </p>
+
+        <div class="palette-grid">
+          <div class="palette-card">
+            <span>Kubic Classic</span>
+            <div class="swatches">
+              <i class="swatch" style="background: #0EA5E9;"></i>
+              <i class="swatch" style="background: #2563EB;"></i>
+              <i class="swatch" style="background: #10B981;"></i>
+              <i class="swatch" style="background: #F59E0B;"></i>
+            </div>
+          </div>
+          <div class="palette-card">
+            <span>Nordic Frost</span>
+            <div class="swatches">
+              <i class="swatch" style="background: #38BDF8;"></i>
+              <i class="swatch" style="background: #64748B;"></i>
+              <i class="swatch" style="background: #94A3B8;"></i>
+              <i class="swatch" style="background: #0284C7;"></i>
+            </div>
+          </div>
+          <div class="palette-card">
+            <span>Bauhaus Pop</span>
+            <div class="swatches">
+              <i class="swatch" style="background: #EF4444;"></i>
+              <i class="swatch" style="background: #2563EB;"></i>
+              <i class="swatch" style="background: #FACC15;"></i>
+              <i class="swatch" style="background: #1E293B;"></i>
+            </div>
+          </div>
+          <div class="palette-card">
+            <span>Matcha Zen</span>
+            <div class="swatches">
+              <i class="swatch" style="background: #65A30D;"></i>
+              <i class="swatch" style="background: #84CC16;"></i>
+              <i class="swatch" style="background: #14532D;"></i>
+              <i class="swatch" style="background: #D97706;"></i>
+            </div>
+          </div>
+          <div class="palette-card">
+            <span>Cyber Neon</span>
+            <div class="swatches">
+              <i class="swatch" style="background: #06B6D4;"></i>
+              <i class="swatch" style="background: #EC4899;"></i>
+              <i class="swatch" style="background: #8B5CF6;"></i>
+              <i class="swatch" style="background: #22C55E;"></i>
+            </div>
+          </div>
+          <div class="palette-card">
+            <span>Royal Amber</span>
+            <div class="swatches">
+              <i class="swatch" style="background: #F59E0B;"></i>
+              <i class="swatch" style="background: #B45309;"></i>
+              <i class="swatch" style="background: #1E3A8A;"></i>
+              <i class="swatch" style="background: #FDE047;"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 24 Global Languages -->
+        <h3 style="margin-top: 36px; font-size: 1.12rem;">Complete 24-Language Localization (with Searchable Picker &amp; RTL Arabic)</h3>
+        <div class="lang-groups">
+          <div class="lang-box">
+            <h4>North America, UK &amp; Nordics</h4>
+            <div class="pill-wrap">
+              <span class="lang-pill">English (US) • en_US</span>
+              <span class="lang-pill">English (UK) • en_GB</span>
+              <span class="lang-pill">Svenska • sv_SE</span>
+              <span class="lang-pill">Norsk Bokmål • nb_NO</span>
+              <span class="lang-pill">Dansk • da_DK</span>
+              <span class="lang-pill">Suomi • fi_FI</span>
+            </div>
+          </div>
+
+          <div class="lang-box">
+            <h4>APAC &amp; Middle East</h4>
+            <div class="pill-wrap">
+              <span class="lang-pill">日本語 • ja_JP</span>
+              <span class="lang-pill">한국어 • ko_KR</span>
+              <span class="lang-pill">繁體中文 • zh_TW</span>
+              <span class="lang-pill rtl">العربية (RTL) • ar_AE</span>
+              <span class="lang-pill">हिन्दी • hi_IN</span>
+            </div>
+          </div>
+
+          <div class="lang-box" style="grid-column: 1 / -1;">
+            <h4>Western, Central &amp; Southern Europe</h4>
+            <div class="pill-wrap">
+              <span class="lang-pill">Deutsch • de_DE</span>
+              <span class="lang-pill">Français • fr_FR</span>
+              <span class="lang-pill">Español • es_ES</span>
+              <span class="lang-pill">Italiano • it_IT</span>
+              <span class="lang-pill">Nederlands • nl_NL</span>
+              <span class="lang-pill">Polski • pl_PL</span>
+              <span class="lang-pill">Português • pt_PT</span>
+              <span class="lang-pill">Čeština • cs_CZ</span>
+              <span class="lang-pill">Română • ro_RO</span>
+              <span class="lang-pill">Magyar • hu_HU</span>
+              <span class="lang-pill">Ελληνικά • el_GR</span>
+              <span class="lang-pill">Türkçe • tr_TR</span>
+              <span class="lang-pill">Українська • uk_UA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free vs Kubic Pro Lifetime -->
+    <section id="pro">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Fair, Subscription-Free Monetization</span>
+          <h2>Play Free Offline—or Go Ad-Free Forever</h2>
+          <p>
+            Kubic offers a single, transparent non-consumable purchase—<strong>Kubic Pro Lifetime</strong>
+            (<code>kubic_pro_lifetime</code>)—with zero recurring subscriptions.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div>
+              <span class="eyebrow" style="color: var(--text-muted);">Free Edition</span>
+              <h3>Kubic Free</h3>
+              <div class="price-line">
+                <strong>$0</strong>
+                <span>Ad-Supported • Offline Playable</span>
+              </div>
+              <ul class="check-list">
+                <li>Full access to Classic Zen 8×8, Daily Brain Puzzle, Time Blitz 90s &amp; Bomb Defuse</li>
+                <li>Interactive 4×4 playable tutorials, 15 Player Ranks, 18 Achievements &amp; 24 Languages</li>
+                <li>Earn Coins through gameplay, 7-Day Login Chest &amp; optional Rewarded Videos</li>
+                <li>Unlock all 6 Color Palettes &amp; 3 Tactical Power-Up Boosters via Coins or Rewarded Ads</li>
+                <li>Supported by banner ads and round-break interstitial ads</li>
+              </ul>
+            </div>
+            <a href="#support" class="btn btn-secondary">Download Free</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <div>
+              <span class="pro-tag">Single One-Time IAP • No Subscription</span>
+              <h3>Kubic Pro Lifetime</h3>
+              <div class="price-line">
+                <strong>One-Time</strong>
+                <span>Non-consumable (<code>kubic_pro_lifetime</code>)</span>
+              </div>
+              <ul class="check-list">
+                <li><strong>Permanently removes all banner ads</strong> across the entire app</li>
+                <li><strong>Permanently removes all round-break interstitial ads</strong> for uninterrupted puzzle flow</li>
+                <li>Powered securely by Apple StoreKit 2 (iOS) &amp; Google Play Billing (Android)</li>
+                <li><strong>One-time purchase</strong> — never renews, no hidden recurring charges</li>
+                <li>Instant <strong>Restore Purchases</strong> support across your store account</li>
+              </ul>
+            </div>
+            <a href="#terms" class="btn btn-primary">View Lifetime Pro Terms</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Legal Documentation</span>
+          <h2>Privacy Policy</h2>
+          <p>
+            How <strong>Crab Inc</strong> handles local game data, Firebase Analytics, Firebase Crashlytics,
+            Google AdMob ads, user consent, and in-app purchases in <strong>Kubic</strong>.
+          </p>
+        </div>
+
+        <article class="legal-doc">
+          <div class="legal-meta">
+            <span><strong>App:</strong> Kubic — Spatial Block Logic &amp; Daily Brain IQ</span>
+            <span><strong>Package ID:</strong> <code>com.inccrab.inccrab.kubic</code></span>
+            <span><strong>Developer:</strong> Crab Inc</span>
+            <span><strong>Effective Date:</strong> December 25, 2026</span>
+            <span><strong>Contact:</strong> <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a></span>
+          </div>
+
+          <div class="legal-callout">
+            <strong>Privacy-First Summary:</strong> Kubic is offline-capable and does not require an account,
+            login, name, or email address. Your saved 8×8 boards, trays, high scores, coins, streaks,
+            achievements, themes, and language preferences remain locally on your device. When connected to
+            the internet, Kubic uses <strong>Firebase Analytics</strong>, <strong>Firebase Crashlytics</strong>,
+            and <strong>Google AdMob</strong> to measure stability, improve gameplay balance, and deliver ads
+            in the free edition.
+          </div>
+
+          <h3>1. Introduction</h3>
+          <p>
+            Crab Inc ("we", "our", or "us") respects your privacy. This Privacy Policy describes how
+            information is collected, used, and shared when you play <strong>Kubic</strong> on iOS or Android
+            (the "App") or visit this support website, and outlines your rights under applicable privacy laws
+            including the EU General Data Protection Regulation (GDPR), UK-GDPR, and the California Consumer
+            Privacy Act / California Privacy Rights Act (CCPA/CPRA).
+          </p>
+
+          <h3>2. Information Stored Locally on Your Device</h3>
+          <p>
+            Kubic does not require user registration and does not collect your real name, phone number, or
+            home address. Your gameplay progress—including Classic Zen saved board and piece tray states,
+            Daily Brain Puzzle crowns, personal best scores across all 4 modes, XP, Player Rank, Coin
+            balance, 7-Day Login Chest status, play streak, 18 Achievements, selected Color Palette, Light/Dark
+            theme, sound/haptics preferences, and chosen language—is stored locally on your device. Clearing
+            app storage or uninstalling Kubic deletes this local data.
+          </p>
+
+          <h3>3. Third-Party Services &amp; Automatically Collected Information</h3>
+          <p>
+            To keep Kubic crash-free, understand gameplay engagement, display ads in the free edition, and
+            verify Lifetime Pro purchases, the App integrates the following third-party services:
+          </p>
+          <ul>
+            <li>
+              <strong>Google Analytics for Firebase (Firebase Analytics):</strong> Collects pseudonymized
+              usage and engagement telemetry such as game mode sessions, screen transitions, tutorial
+              completions, app version, device model, operating system version, selected locale, general
+              country/region, and Firebase Installation IDs. We use this aggregated data solely to balance
+              puzzles and improve app quality.
+            </li>
+            <li>
+              <strong>Firebase Crashlytics (Google LLC):</strong> Automatically collects diagnostic and
+              stability telemetry when an error or crash occurs, including Crashlytics Installation UUIDs,
+              Firebase Installation IDs, crash traces/stack logs, timestamps, app version, and device state
+              metadata (OS version, orientation, free RAM/storage). This data is used strictly to detect and
+              resolve bugs.
+            </li>
+            <li>
+              <strong>Google AdMob (Google LLC):</strong> Serves banner ads, round-break interstitial ads,
+              and optional user-initiated rewarded video ads (such as bonus Coins, 2× 7-Day Chest multipliers,
+              or unlocking Color Palettes). Depending on your region and consent preferences, AdMob and its
+              ad technology partners may process device advertising identifiers (such as Google Advertising
+              ID or Apple IDFA where permitted), IP address (for approximate location and fraud prevention),
+              device characteristics, and ad interaction metrics to serve personalized or non-personalized
+              ads, cap ad frequency, and measure ad performance. Purchasing
+              <strong>Kubic Pro Lifetime</strong> permanently disables banner and round-break interstitial ads.
+            </li>
+            <li>
+              <strong>Apple App Store (StoreKit 2) &amp; Google Play Billing:</strong> All payments for the
+              one-time <strong>Kubic Pro Lifetime</strong> (<code>kubic_pro_lifetime</code>) in-app purchase
+              are processed directly by Apple Inc. or Google LLC. Crab Inc never receives, accesses, or
+              stores your payment card or financial account details; we receive only store entitlement
+              confirmations required to unlock Pro status and support <em>Restore Purchases</em>.
+            </li>
+            <li>
+              <strong>Native Share Sheet &amp; Store Rating Prompts:</strong> When you tap <em>Share Kubic</em>,
+              <em>Share Score</em>, or <em>Rate Kubic</em>, the App invokes your device’s native sharing or
+              store review interface (Apple App Store / Google Play). Any content you choose to share is
+              handled directly by the app or platform you select.
+            </li>
+          </ul>
+          <p>For full details on how our third-party providers process data, please review their policies:</p>
+          <ul>
+            <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+            <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Privacy and Security in Firebase (Analytics &amp; Crashlytics)</a></li>
+            <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising &amp; AdMob Privacy Disclosures</a></li>
+            <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></li>
+          </ul>
+
+          <h3>4. Consent Management (EEA, UK &amp; Switzerland — GDPR / UK-GDPR)</h3>
+          <p>
+            Where required by law (including the European Economic Area, United Kingdom, and Switzerland),
+            Kubic presents a consent prompt powered by Google’s User Messaging Platform (UMP) or platform
+            privacy controls before requesting personalized advertisements. You may:
+          </p>
+          <ul>
+            <li>Accept, customize, or decline consent for personalized advertising and related measurement.</li>
+            <li>Receive non-personalized ads if you decline personalized ad consent (non-personalized ads may still rely on limited technical signals such as IP address or local storage strictly for frequency capping, aggregated reporting, and fraud prevention).</li>
+            <li>Review or update your privacy consent preferences anytime from the App’s Settings menu (where applicable) or your device’s privacy settings.</li>
+          </ul>
+          <p>
+            If GDPR or UK-GDPR applies to you, you have the right to request access, rectification, erasure,
+            restriction, or objection regarding personal data processing, and the right to lodge a complaint
+            with your local data protection authority.
+          </p>
+
+          <h3>5. California Privacy Rights (CCPA / CPRA)</h3>
+          <p>
+            California residents have the right to know what categories of personal information are collected,
+            request deletion of personal information, opt out of the "sale" or "sharing" of personal
+            information for cross-context behavioral advertising, and exercise these rights without
+            discrimination. You can limit or reset ad tracking anytime via your device settings (iOS
+            <em>Settings → Privacy &amp; Security → Tracking / Apple Advertising</em>; Android
+            <em>Settings → Google → Ads → Delete Advertising ID</em>).
+          </p>
+
+          <h3>6. Data Retention &amp; International Transfers</h3>
+          <p>
+            Local game state stays on your device until you reset app data or uninstall the App. Analytics
+            and crash telemetry collected via Google Firebase (Analytics and Crashlytics) and AdMob are
+            retained according to Google’s standard retention schedules (such as 90 days for Crashlytics
+            crash reports) and may be transferred to and processed on servers outside your country under
+            Google’s applicable legal transfer safeguards.
+          </p>
+
+          <h3>7. Children’s Privacy</h3>
+          <p>
+            Kubic is intended for a general audience and is not directed to children under the age of 13 (or
+            the applicable minimum digital age of consent in your jurisdiction, such as 16 in certain EU
+            countries). We do not knowingly collect personal information from children. If you believe a
+            child has provided personal data to us, please email
+            <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a> so we can promptly address the issue.
+          </p>
+
+          <h3>8. Security</h3>
+          <p>
+            All telemetry, crash reports, ad requests, and billing communications with Firebase, AdMob,
+            Apple, and Google are transmitted using industry-standard HTTPS/TLS encryption. However, no
+            digital transmission or local storage mechanism can be guaranteed 100% secure.
+          </p>
+
+          <h3>9. Changes to This Privacy Policy</h3>
+          <p>
+            We may update this Privacy Policy from time to time to reflect app updates, SDK changes, or legal
+            requirements. Any revisions will be published on this page with an updated Effective Date.
+          </p>
+
+          <h3>10. Contact Us</h3>
+          <p>
+            For privacy questions, data inquiries, or support requests, please contact <strong>Crab Inc</strong>
+            at <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section id="terms">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">User Agreement</span>
+          <h2>Terms &amp; Conditions</h2>
+          <p>
+            Please read these Terms &amp; Conditions carefully before downloading or playing Kubic.
+          </p>
+        </div>
+
+        <article class="legal-doc">
+          <div class="legal-meta">
+            <span><strong>App:</strong> Kubic (<code>com.inccrab.inccrab.kubic</code>)</span>
+            <span><strong>Company:</strong> Crab Inc</span>
+            <span><strong>Effective Date:</strong> December 25, 2026</span>
+            <span><strong>Support:</strong> <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a></span>
+          </div>
+
+          <h3>1. Acceptance of Terms</h3>
+          <p>
+            By downloading, installing, or playing <strong>Kubic — Spatial Block Logic &amp; Daily Brain IQ</strong>
+            (the "App"), you agree to these Terms &amp; Conditions ("Terms") between you and
+            <strong>Crab Inc</strong>. If you do not agree to these Terms, do not install or use the App.
+          </p>
+
+          <h3>2. License &amp; Acceptable Use</h3>
+          <p>
+            Crab Inc grants you a limited, non-exclusive, non-transferable, revocable license to use Kubic
+            for personal, non-commercial entertainment on compatible iOS or Android devices you own or control,
+            in compliance with Apple App Store or Google Play rules. You agree not to:
+          </p>
+          <ul>
+            <li>Decompile, reverse-engineer, disassemble, or attempt to extract the App’s source code.</li>
+            <li>Copy, redistribute, resell, or create derivative works from Kubic’s code, puzzles, palettes, or branding.</li>
+            <li>Tamper with in-app purchase entitlements, advertising systems, coin balances, or game scoring logic.</li>
+          </ul>
+
+          <h3>3. Entertainment &amp; Non-Medical Disclaimer</h3>
+          <div class="legal-callout">
+            <strong>Notice:</strong> Although Kubic features spatial logic puzzles and "Daily Brain IQ"
+            progression, the App is designed strictly for <strong>casual entertainment and mental
+            engagement</strong>. Kubic is not a clinical, diagnostic, or medical tool and does not measure
+            clinical IQ or treat, diagnose, or prevent any medical or cognitive condition.
+          </div>
+
+          <h3>4. Virtual Coins, Boosters &amp; Local Progression</h3>
+          <p>
+            Kubic includes virtual Coins, XP, Player Ranks, Daily Crowns, Achievements, Power-Up Boosters
+            (Rotate, Swap, Blast 3×3), and unlockable Color Palettes. Virtual Coins and in-game unlocks have
+            <strong>no real-world monetary value</strong>, cannot be exchanged for cash, and are non-transferable.
+            Because game progress is stored locally on your device, Crab Inc is not responsible for lost
+            progress, coins, or streaks resulting from uninstalling the App, resetting your device, or
+            switching devices.
+          </p>
+
+          <h3>5. Advertisements &amp; Optional Rewarded Videos</h3>
+          <p>
+            The free edition of Kubic displays banner ads and round-break interstitial ads via Google AdMob,
+            as well as optional user-initiated rewarded video ads (for earning bonus Coins, doubling 7-Day
+            Daily Login Chest rewards, or unlocking themes). Crab Inc does not endorse and is not responsible
+            for the content or offerings of third-party advertisements.
+          </p>
+
+          <h3>6. Kubic Pro Lifetime (One-Time In-App Purchase)</h3>
+          <p>
+            Kubic offers a single optional one-time, non-consumable in-app purchase titled
+            <strong>Kubic Pro Lifetime</strong> (Product ID: <code>kubic_pro_lifetime</code>). Exact pricing
+            and applicable taxes are shown in your local currency by the Apple App Store or Google Play prior
+            to purchase confirmation.
+          </p>
+          <ul>
+            <li>
+              <strong>Benefit:</strong> Permanently removes all banner advertisements and round-break
+              interstitial advertisements with a single one-time payment (no recurring subscription). Any
+              rewarded video features remain strictly optional and user-initiated.
+            </li>
+            <li>
+              <strong>Platform Scope &amp; Restore Purchases:</strong> Entitlements are managed through your
+              Apple ID (StoreKit 2 on iOS) or Google Account (Google Play Billing on Android) and cannot be
+              transferred between Android and iOS. You may restore your purchase on eligible devices signed
+              into the same store account via <em>Restore Purchases</em> in the App.
+            </li>
+            <li>
+              <strong>Definition of "Lifetime":</strong> "Lifetime" means the active commercial availability
+              lifespan of the Kubic app on the platform where the purchase was completed.
+            </li>
+            <li>
+              <strong>Billing &amp; Refunds:</strong> All billing, receipts, and refund requests are handled
+              exclusively by Apple Inc. or Google LLC under their respective store refund policies.
+            </li>
+          </ul>
+
+          <h3>7. Intellectual Property</h3>
+          <p>
+            All copyrights, trademarks, logos, icon artwork, geometric visuals, puzzle mechanics, sound
+            effects, and copy within Kubic are owned by <strong>Crab Inc</strong> or its licensors and are
+            protected under applicable intellectual property laws.
+          </p>
+
+          <h3>8. Updates, Modifications &amp; Availability</h3>
+          <p>
+            Crab Inc may periodically release updates to add features, tune gameplay balance, update
+            localizations, or fix bugs. We do not guarantee uninterrupted availability or perpetual
+            compatibility with every future OS version or device model.
+          </p>
+
+          <h3>9. Disclaimer of Warranties</h3>
+          <p>
+            To the fullest extent permitted by applicable law, Kubic is provided on an <strong>"AS IS" and
+            "AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or
+            statutory, including implied warranties of merchantability, fitness for a particular purpose, and
+            non-infringement.
+          </p>
+
+          <h3>10. Limitation of Liability</h3>
+          <p>
+            To the maximum extent permitted by applicable law, Crab Inc shall not be liable for any indirect,
+            incidental, special, consequential, or punitive damages, or loss of local game data, arising out
+            of or relating to your use of or inability to use Kubic. In all cases, Crab Inc’s total aggregate
+            liability shall not exceed the amount you paid to Crab Inc for the App during the twelve (12)
+            months immediately preceding the claim.
+          </p>
+
+          <h3>11. Apple App Store Terms</h3>
+          <p>
+            If you downloaded Kubic via the Apple App Store, you acknowledge that these Terms are concluded
+            solely between you and Crab Inc, not Apple Inc. Apple has no obligation to provide maintenance or
+            support services for the App. Apple and its subsidiaries are third-party beneficiaries of these
+            Terms and may enforce them against you.
+          </p>
+
+          <h3>12. Changes to These Terms</h3>
+          <p>
+            We may revise these Terms periodically. Your continued use of Kubic after updated Terms are
+            published on this page constitutes acceptance of the revised Terms.
+          </p>
+
+          <h3>13. Contact Information</h3>
+          <p>
+            If you have questions about these Terms, technical issues, or restoring Kubic Pro Lifetime,
+            contact <strong>Crab Inc</strong> at
+            <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" style="border-bottom: none;">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <span class="eyebrow">Direct Support</span>
+            <h2 style="margin-bottom: 6px;">Need Help with Kubic?</h2>
+            <p style="color: var(--text-secondary); max-width: 580px;">
+              Questions about gameplay, restoring <strong>Kubic Pro Lifetime</strong>, language translations,
+              or privacy preferences? Reach the Crab Inc team directly.
+            </p>
+          </div>
+          <div>
+            <a href="mailto:inccrab@gmail.com?subject=Kubic%20Support" class="btn btn-primary">
+              Email inccrab@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Kubic</strong> (<code>com.inccrab.inccrab.kubic</code>) by <strong>Crab Inc</strong> &bull;
+        Effective December 25, 2026 &bull; &copy; <span id="year">2026</span> Crab Inc. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#modes">4 Modes</a>
+        <a href="#features">Features</a>
+        <a href="#pro">Lifetime Pro</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+        <a href="mailto:inccrab@gmail.com">inccrab@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Dynamic copyright year (2026+)
+      var yearEl = document.getElementById("year");
+      var currentYear = new Date().getFullYear();
+      if (yearEl && currentYear > 2026) {
+        yearEl.textContent = "2026–" + currentYear;
+      }
+
+      // Swiss-Minimal Light / Dark Theme Toggle
+      var html = document.documentElement;
+      var themeBtn = document.getElementById("themeToggle");
+      var savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("kubic_site_theme");
+      } catch (e) {}
+
+      function applyTheme(theme) {
+        html.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+      themeBtn.addEventListener("click", function () {
+        var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem("kubic_site_theme", next);
+        } catch (e) {}
+      });
+
+      // Mobile Navigation Drawer
+      var menuBtn = document.getElementById("menuToggle");
+      var navLinks = document.getElementById("navLinks");
+      menuBtn.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("open");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
